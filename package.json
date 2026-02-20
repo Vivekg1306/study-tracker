@@ -1,0 +1,39 @@
+{
+  "name": "study-tracker-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stage-1 Manual-First Study Tracker",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "clear-ports": "node scripts/clear-ports.js",
+    "predev": "node scripts/clear-ports.js",
+    "create-admin": "node create-admin-user.js",
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev",
+    "dev": "pnpm run predev && concurrently \"pnpm dev:api\" \"pnpm dev:web\"",
+    "build:web": "pnpm --filter web build",
+    "build:api": "pnpm --filter api build",
+    "build": "pnpm build:api && pnpm build:web",
+    "test": "pnpm --filter api test && pnpm --filter web test",
+    "lint": "pnpm --filter api lint && pnpm --filter web lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "husky": "^8.0.3",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "dependencies": {
+    "pnpm": "^10.19.0"
+  }
+}
